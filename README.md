@@ -4,7 +4,6 @@ Visible at: https://cutehax0r.github.io/rpm-repo/
 
 ## How do I install these packages?
 
-
 ## Documentation
 
 `man rpm` or check [RPM's documentation](https://rpm.org/docs/). Your distribution may require you
@@ -100,6 +99,25 @@ rm private.asc
 and `git add .`, `git commit -m "add some rpms"`, `git push`.
 
 Finally, you'll want to make sure github pages is setup to host from the 'main' branch.
+
+
+## Testing
+
+```sh
+podman run -it --rm --network slirp4netns:mtu=1500 fedora:latest /bin/bash
+rpm --import https://cutehax0r.github.io/rpm-repo/public.asc
+
+cat > /etc/yum.repos.d/proj.repo << EOF
+[proj]
+name=proj repo
+baseurl=https://cutehax0r.github.io/rpm-repo
+enabled=1
+gpgcheck=1
+gpgkey=https://cutehax0r.github.io/rpm-repo/key.asc
+EOF
+
+dnf install --disablerepo="*" --enablerepo="proj" proj
+```
 
 # Wishlist
 
